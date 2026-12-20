@@ -6,6 +6,7 @@ import { gsap, useGSAP } from "@/lib/motion/register"
 import { MOTION } from "@/lib/motion/tokens"
 import { CASE_STUDIES } from "@/content/case-studies/types"
 import { profile } from "@/content/profile"
+import { MermaidChart } from "@/components/diagrams/mermaid-chart"
 
 export function HorizontalShowcase() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -175,7 +176,7 @@ export function HorizontalShowcase() {
             </div>
 
             <div className="showcase-panel-content my-8 md:my-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-              <div className="lg:col-span-12 space-y-5">
+              <div className="lg:col-span-6 space-y-5">
                 <div className="space-y-2.5">
                   <span className="font-mono text-xs text-ink-muted uppercase tracking-wider">
                     Role: {study.role}
@@ -203,12 +204,38 @@ export function HorizontalShowcase() {
                   ))}
                 </div>
               </div>
+
+              <div className="lg:col-span-6">
+                <Link
+                  href={`/work/${study.slug}`}
+                  aria-label={`View architecture diagram for ${study.title}`}
+                  className="block relative aspect-[16/9] w-full bg-white border border-line rounded-media overflow-hidden"
+                >
+                  <MermaidChart
+                    diagramId={study.diagramId}
+                    alt={study.heroMedia.alt}
+                    compact
+                  />
+                </Link>
+              </div>
             </div>
 
-            <div className="showcase-panel-content flex items-center justify-between border-t border-line/60 pt-4">
-              <span className="font-mono text-xs text-ink-muted">
-                Edge AI &amp; Robotics Research
-              </span>
+            <div className="showcase-panel-content flex items-center justify-between gap-4 border-t border-line/60 pt-4">
+              {study.organization ? (
+                <a
+                  href={study.organization.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono text-xs text-ink-muted hover:text-accent transition-colors inline-flex items-center gap-1.5"
+                >
+                  <span>GitHub Org · {study.organization.handle}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                <span className="font-mono text-xs text-ink-muted">
+                  {study.projectType}
+                </span>
+              )}
               <Link
                 href={`/work/${study.slug}`}
                 className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-ink group-hover:text-accent font-medium transition-colors"

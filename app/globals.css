@@ -87,3 +87,63 @@
     transform: translateX(-100%);
   }
 }
+
+/* Crisp editorial styling for Mermaid SVG charts */
+.mermaid-diagram-surface svg .node rect,
+.mermaid-diagram-surface svg .node polygon,
+.mermaid-diagram-surface svg .node circle,
+.mermaid-diagram-surface svg .node ellipse,
+.mermaid-diagram-surface svg .node path {
+  fill: #ffffff;
+  stroke: #cbd5e1;
+  stroke-width: 1.25px;
+}
+
+.mermaid-diagram-surface svg .cluster rect {
+  fill: #f8fafc;
+  stroke: #cbd5e1;
+  stroke-width: 1px;
+}
+
+.mermaid-diagram-surface svg .flowchart-link,
+.mermaid-diagram-surface svg .edgePath .path,
+.mermaid-diagram-surface svg path.path {
+  fill: none;
+  stroke: #64748b;
+  stroke-width: 1.4px;
+}
+
+.mermaid-diagram-surface svg .marker,
+.mermaid-diagram-surface svg .arrowheadPath {
+  fill: #64748b;
+  stroke: #64748b;
+}
+
+.mermaid-diagram-surface svg .edgeLabel rect,
+.mermaid-diagram-surface svg .labelBkg {
+  fill: #ffffff;
+  stroke: none;
+}
+
+.mermaid-diagram-surface svg text,
+.mermaid-diagram-surface svg tspan {
+  fill: #0f172a;
+}
+
+.mermaid-diagram-surface svg .actor {
+  fill: #ffffff;
+  stroke: #cbd5e1;
+  stroke-width: 1.25px;
+}
+
+.mermaid-diagram-surface svg .actor-line {
+  stroke: #cbd5e1;
+  stroke-width: 1px;
+}
+
+.mermaid-diagram-surface svg .messageLine0,
+.mermaid-diagram-surface svg .messageLine1 {
+  stroke: #475569;
+  stroke-width: 1.4px;
+}
+

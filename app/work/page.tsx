@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 import { CASE_STUDIES } from "@/content/case-studies/types"
 import { archiveProjects } from "@/content/archive"
-import { profile } from "@/content/profile"
+import { FeaturedCaseStudies } from "@/components/work/featured-case-studies"
+import { MermaidChart } from "@/components/diagrams/mermaid-chart"
 
 export const metadata: Metadata = {
   title: "Work & Project Archive",
@@ -28,53 +28,7 @@ export default function WorkIndexPage() {
         </header>
 
         {/* Featured Case Studies Section */}
-        <section aria-label="Featured case studies" className="py-16 divide-y divide-line">
-          {CASE_STUDIES.map((project) => (
-            <div key={project.slug} className="py-12 sm:py-16 group">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <div className="lg:col-span-3 flex lg:flex-col justify-between items-baseline lg:items-start gap-2">
-                  <span className="font-mono text-xl text-accent font-medium">
-                    ({project.index})
-                  </span>
-                  <div className="space-y-1 font-mono text-meta uppercase text-ink-muted">
-                    <div>{project.projectType}</div>
-                    <div>{project.role} · {project.year}</div>
-                  </div>
-                </div>
-
-                <div className="lg:col-span-9 space-y-4">
-                  <Link href={`/work/${project.slug}`} className="inline-block">
-                    <h2 className="text-2xl sm:text-3xl font-sans font-medium text-ink group-hover:text-accent transition-colors">
-                      {project.title}
-                    </h2>
-                  </Link>
-                  <p className="text-body text-ink-muted leading-relaxed">
-                    {project.summary}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 pt-2">
-                    {project.stack.map((item) => (
-                      <span
-                        key={item}
-                        className="font-mono text-xs px-2 py-0.5 bg-surface border border-line text-ink-muted"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="pt-2">
-                    <Link
-                      href={`/work/${project.slug}`}
-                      className="font-mono text-xs uppercase tracking-wider text-accent inline-flex items-center gap-1.5 group-hover:underline"
-                    >
-                      <span>Read full case study</span>
-                      <span>→</span>
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </section>
+        <FeaturedCaseStudies studies={CASE_STUDIES} />
 
         {/* Archive Table Section */}
         <section id="archive" aria-label="Project archive" className="pt-16 border-t border-line">
@@ -97,6 +51,13 @@ export default function WorkIndexPage() {
                 className="group flex flex-col justify-between bg-white border border-line rounded-media overflow-hidden hover:border-accent transition-colors"
               >
                 <div>
+                  <div className="relative aspect-[16/9] w-full bg-white border-b border-line overflow-hidden">
+                    <MermaidChart
+                      diagramId={row.diagramId}
+                      alt={row.diagramAlt}
+                      compact
+                    />
+                  </div>
                   <div className="p-5 space-y-3">
                     <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-ink-muted">
                       <span>{row.category}</span>

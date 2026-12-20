@@ -14,6 +14,12 @@ export interface CaseStudyFrontmatter {
   role: string
   stack: string[]
   repoUrl?: string
+  repoLabel?: string
+  organization?: {
+    name: string
+    handle: string
+    url: string
+  }
   demoUrl?: string
   nextSlug?: string
 }
@@ -33,8 +39,9 @@ export async function getCaseStudy(slug: string) {
     components: mdxComponents,
   })
 
-  // Compute next project for onward link
+  // Compute current metadata & next project for onward link
   const currentIdx = CASE_STUDIES.findIndex((c) => c.slug === slug)
+  const currentMeta = currentIdx >= 0 ? CASE_STUDIES[currentIdx] : undefined
   const nextProject =
     currentIdx >= 0 && currentIdx < CASE_STUDIES.length - 1
       ? CASE_STUDIES[currentIdx + 1]
@@ -42,6 +49,7 @@ export async function getCaseStudy(slug: string) {
 
   return {
     slug,
+    diagramId: currentMeta?.diagramId,
     content,
     frontmatter,
     nextProject,

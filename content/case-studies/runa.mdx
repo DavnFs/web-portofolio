@@ -7,6 +7,10 @@ projectType: "Native Mobile & Privacy Architecture"
 year: "2024"
 role: "Lead Mobile Engineer"
 stack: ["Kotlin", "SQLCipher", "Android Keystore", "AES-256-GCM", "Jetpack Compose"]
+heroMedia:
+  type: "diagram"
+  src: "/images/runa-security-flow.svg"
+  alt: "Runa zero-network on-device cryptographic storage and prediction pipeline diagram"
 nextSlug: "autonomous-perception"
 ---
 
@@ -15,6 +19,12 @@ nextSlug: "autonomous-perception"
 Most commercial reproductive health applications transmit sensitive personal telemetry to centralized cloud servers, frequently sharing telemetry with advertising aggregators or third-party data brokers. Following global shifts in data privacy legislation, users require verifiable guarantees that their personal logs remain entirely inaccessible to external observers.
 
 I built Runa as a strictly zero-network Android application designed from the operating system layer up to make data exfiltration technically impossible.
+
+<Figure
+  diagramId="runa-keystore-lifecycle"
+  alt="Android Keystore biometric unseal, SQLCipher query, and RAM zeroization sequence diagram"
+  caption="Hardware-backed biometric key unseal, local Median/MAD forecast, and background RAM zeroization lifecycle"
+/>
 
 ## How It Works
 

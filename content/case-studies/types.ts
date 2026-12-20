@@ -1,3 +1,5 @@
+import type { DiagramId } from "@/lib/diagrams/mermaid-registry"
+
 export interface CaseStudyMeta {
   index: string // e.g. "01"
   slug: string
@@ -8,9 +10,22 @@ export interface CaseStudyMeta {
   year: string
   role: string
   stack: string[]
+  diagramId: DiagramId
+  heroMedia: {
+    type: "image" | "video" | "diagram"
+    src: string
+    alt: string
+    aspectRatio?: "16/9" | "4/5" | "21/9"
+  }
   featured: boolean
   published: boolean
   repoUrl?: string
+  repoLabel?: string
+  organization?: {
+    name: string
+    handle: string
+    url: string
+  }
   demoUrl?: string
 }
 
@@ -26,6 +41,13 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     year: "2026",
     role: "Lead Researcher",
     stack: ["PyTorch", "YOLOv11", "ASPP", "Monte Carlo Dropout", "NVIDIA Jetson Orin NX"],
+    diagramId: "autonomous-perception",
+    heroMedia: {
+      type: "diagram",
+      src: "/images/perception-architecture.svg",
+      alt: "Autonomous vehicle perception pipeline diagram showing backbone, ASPP triple-head neck, and Monte Carlo Dropout output",
+      aspectRatio: "16/9",
+    },
     featured: true,
     published: true,
     repoUrl: "https://github.com/DavnFs/yolo_inference",
@@ -41,6 +63,13 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     year: "2025",
     role: "Engineering Intern",
     stack: ["ROS1 Noetic", "Flutter", "LiDAR", "GPS", "IMU", "WebSockets"],
+    diagramId: "brin-vehicle-dashboard",
+    heroMedia: {
+      type: "diagram",
+      src: "/images/brin-dashboard-flow.svg",
+      alt: "BRIN autonomous vehicle sensor-to-dashboard pipeline diagram",
+      aspectRatio: "16/9",
+    },
     featured: true,
     published: true,
   },
@@ -50,14 +79,27 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     title: "Simpul Marketplace",
     tagline: "Vendor KYB, booking workflows, and contextual LLM assistance",
     summary:
-      "Multi-sided marketplace connecting wedding vendors and customers with optimized token-usage NLP assistance.",
+      "Multi-sided marketplace connecting wedding vendors and customers with Smart QRIS split payments, vendor KYB, and optimized token-usage AI assistance.",
     projectType: "Platform Engineering",
     year: "2025",
     role: "Backend & System Architect",
     stack: ["Express.js", "Flutter", "Supabase PostgreSQL", "Prisma ORM", "Midtrans"],
+    diagramId: "simpul",
+    heroMedia: {
+      type: "diagram",
+      src: "/images/simpul-architecture.svg",
+      alt: "Simpul platform architecture diagram showing client layers, API gateway, Supabase database and external services",
+      aspectRatio: "16/9",
+    },
     featured: true,
     published: true,
     repoUrl: "https://github.com/Simpul-Platform-Wedding-UMKM",
+    repoLabel: "Simpul-Platform-Wedding-UMKM",
+    organization: {
+      name: "[Simpul] Platform Wedding UMKM",
+      handle: "Simpul-Platform-Wedding-UMKM",
+      url: "https://github.com/Simpul-Platform-Wedding-UMKM",
+    },
   },
   {
     index: "04",
@@ -70,6 +112,13 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     year: "2024",
     role: "Lead Mobile Engineer",
     stack: ["Kotlin", "SQLCipher", "Android Keystore", "AES-256-GCM", "Jetpack Compose"],
+    diagramId: "runa",
+    heroMedia: {
+      type: "diagram",
+      src: "/images/runa-security-flow.svg",
+      alt: "Runa zero-network on-device cryptographic storage and prediction pipeline diagram",
+      aspectRatio: "16/9",
+    },
     featured: true,
     published: true,
     repoUrl: "https://github.com/DavnFs/Runa",

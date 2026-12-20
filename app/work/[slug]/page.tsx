@@ -1,8 +1,10 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import Image from "next/image"
 import { notFound } from "next/navigation"
 import { getCaseStudy, getAllCaseStudySlugs } from "@/lib/case-studies"
 import { profile } from "@/content/profile"
+import { MermaidChart } from "@/components/diagrams/mermaid-chart"
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -26,6 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `${frontmatter.title} — ${profile.name}`,
       description: frontmatter.summary,
       type: "article",
+      images: frontmatter.heroMedia?.src ? [frontmatter.heroMedia.src] : [],
     },
   }
 }
@@ -38,7 +41,7 @@ export default async function CaseStudyPage({ params }: Props) {
     notFound()
   }
 
-  const { frontmatter, content, nextProject } = study
+  const { frontmatter, content, nextProject, diagramId } = study
 
   return (
     <article className="pt-28 sm:pt-36 pb-20">
@@ -72,16 +75,16 @@ export default async function CaseStudyPage({ params }: Props) {
           </p>
 
           {/* 3. Metadata row */}
-          <div className="pt-8 mt-8 border-t border-line/60 grid grid-cols-2 md:grid-cols-4 gap-6 font-mono text-xs">
-            <div>
+          <div className="pt-8 mt-8 border-t border-line/60 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 font-mono text-xs">
+            <div className="lg:col-span-3">
               <div className="text-meta uppercase text-ink-muted mb-1">Project Scope</div>
               <div className="text-ink font-medium">{frontmatter.projectType}</div>
             </div>
-            <div>
+            <div className="lg:col-span-3">
               <div className="text-meta uppercase text-ink-muted mb-1">Year &amp; Role</div>
               <div className="text-ink font-medium">{frontmatter.year} · {frontmatter.role}</div>
             </div>
-            <div className="col-span-2">
+            <div className={frontmatter.organization || frontmatter.repoUrl ? "lg:col-span-3" : "lg:col-span-6"}>
               <div className="text-meta uppercase text-ink-muted mb-1">Core Stack</div>
               <div className="flex flex-wrap gap-1.5 text-ink-muted">
                 {frontmatter.stack.map((item: string) => (
@@ -91,8 +94,48 @@ export default async function CaseStudyPage({ params }: Props) {
                 ))}
               </div>
             </div>
+            {(frontmatter.organization || frontmatter.repoUrl) && (
+              <div className="lg:col-span-3">
+                <div className="text-meta uppercase text-ink-muted mb-1">
+                  {frontmatter.organization ? "GitHub Organization" : "Source Repository"}
+                </div>
+                <a
+                  href={frontmatter.organization?.url ?? frontmatter.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-accent font-medium hover:underline break-all"
+                >
+                  <span>{frontmatter.organization?.handle ?? frontmatter.repoLabel ?? "View on GitHub"}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            )}
           </div>
         </header>
+
+        {/* 4. Hero Architecture Diagram */}
+        <div className="my-12 sm:my-16">
+          <div className="relative aspect-[16/9] w-full bg-white border border-line rounded-media overflow-hidden">
+            {diagramId ? (
+              <MermaidChart
+                diagramId={diagramId}
+                alt={frontmatter.heroMedia.alt}
+              />
+            ) : (
+              <Image
+                src={frontmatter.heroMedia.src}
+                alt={frontmatter.heroMedia.alt}
+                fill
+                priority
+                sizes="(max-width: 1440px) 100vw, 1440px"
+                className="object-contain"
+              />
+            )}
+          </div>
+          <div className="mt-3 font-mono text-xs text-ink-muted text-center">
+            Figure 01 · {frontmatter.heroMedia.alt}
+          </div>
+        </div>
 
         {/* MDX Body (The Problem, How It Works, Decisions & Tradeoffs, Results, Links) */}
         <div className="max-w-3xl mx-auto prose prose-neutral prose-headings:font-sans prose-headings:font-medium prose-p:leading-relaxed prose-p:text-ink/90 prose-li:text-ink/90">

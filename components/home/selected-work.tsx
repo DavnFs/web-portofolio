@@ -1,23 +1,31 @@
 "use client"
 
 import Link from "next/link"
-import { useRef } from "react"
+import { useState, useRef } from "react"
 import { gsap, useGSAP } from "@/lib/motion/register"
 import { MOTION } from "@/lib/motion/tokens"
 import { MOTION_QUERIES } from "@/lib/motion/reduced-motion"
 import { CASE_STUDIES } from "@/content/case-studies/types"
 import { trackEvent } from "@/lib/analytics"
+import { MermaidChart } from "@/components/diagrams/mermaid-chart"
 
 export function SelectedWork() {
+  const [activeSlug, setActiveSlug] = useState<string | null>(null)
+  const [isTouchDevice, setIsTouchDevice] = useState(false)
   const sectionRef = useRef<HTMLElement>(null)
+  const previewRef = useRef<HTMLDivElement>(null)
+  const quickX = useRef<((value: number) => void) | null>(null)
+  const quickY = useRef<((value: number) => void) | null>(null)
 
   useGSAP(
     () => {
       if (!sectionRef.current) return
 
       const mm = gsap.matchMedia()
+      const isTouch = window.matchMedia("(hover: none)").matches
+      setIsTouchDevice(isTouch)
 
-      // Desktop motion: Staggered batch reveal
+      // Desktop motion: Staggered batch reveal & quickTo cursor preview
       mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
         // A12: Staggered entrance for work rows on scroll
         const rows = sectionRef.current?.querySelectorAll(".work-row")
@@ -41,6 +49,19 @@ export function SelectedWork() {
               },
             }
           )
+        }
+
+        // A13: Ultra-smooth GSAP quickTo cursor-following preview (Desktop only)
+        if (previewRef.current && !isTouch) {
+          gsap.set(previewRef.current, { xPercent: 12, yPercent: -50 })
+          quickX.current = gsap.quickTo(previewRef.current, "x", {
+            duration: MOTION.duration.cursor,
+            ease: MOTION.ease.editorial,
+          })
+          quickY.current = gsap.quickTo(previewRef.current, "y", {
+            duration: MOTION.duration.cursor,
+            ease: MOTION.ease.editorial,
+          })
         }
       })
 
@@ -78,9 +99,23 @@ export function SelectedWork() {
           gsap.set(rows, { opacity: 1, y: 0 })
         }
       })
+
+      const handleMouseMove = (e: MouseEvent) => {
+        if (quickX.current && quickY.current) {
+          quickX.current(e.clientX)
+          quickY.current(e.clientY)
+        }
+      }
+
+      window.addEventListener("mousemove", handleMouseMove, { passive: true })
+      return () => {
+        window.removeEventListener("mousemove", handleMouseMove)
+      }
     },
     { scope: sectionRef }
   )
+
+  const activeProject = CASE_STUDIES.find((cs) => cs.slug === activeSlug)
 
   return (
     <section
@@ -113,6 +148,8 @@ export function SelectedWork() {
         {CASE_STUDIES.map((project) => (
           <div
             key={project.slug}
+            onMouseEnter={() => !isTouchDevice && setActiveSlug(project.slug)}
+            onMouseLeave={() => !isTouchDevice && setActiveSlug(null)}
             className="work-row group relative py-12 sm:py-16 transition-colors will-change-[transform,opacity]"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
@@ -141,6 +178,17 @@ export function SelectedWork() {
                 <p className="text-body text-ink-muted max-w-xl leading-relaxed">
                   {project.summary}
                 </p>
+
+                {/* Inline Mobile/Touch Architecture Diagram */}
+                <div className="block lg:hidden pt-4">
+                  <div className="relative aspect-[16/9] w-full bg-white border border-line rounded-media overflow-hidden">
+                    <MermaidChart
+                      diagramId={project.diagramId}
+                      alt={project.heroMedia.alt}
+                      compact
+                    />
+                  </div>
+                </div>
               </div>
 
               {/* Stack Tags & Onward arrow */}
@@ -170,6 +218,33 @@ export function SelectedWork() {
           </div>
         ))}
       </div>
+
+      {/* GSAP QuickTo Powered Desktop Floating Cursor Preview (A13) */}
+      {!isTouchDevice && (
+        <div
+          ref={previewRef}
+          aria-hidden="true"
+          className={`fixed top-0 left-0 pointer-events-none z-50 w-80 h-48 rounded-media overflow-hidden border border-line shadow-2xl transition-opacity duration-200 bg-surface hidden lg:block ${
+            activeProject ? "opacity-100 scale-100" : "opacity-0 scale-95"
+          }`}
+          style={{ willChange: "transform, opacity" }}
+        >
+          {activeProject && (
+            <div className="relative w-full h-full bg-white flex flex-col">
+              <div className="flex-1 min-h-0">
+                <MermaidChart
+                  diagramId={activeProject.diagramId}
+                  alt={activeProject.heroMedia.alt}
+                  compact
+                />
+              </div>
+              <div className="px-3 py-1.5 bg-surface border-t border-line text-[11px] font-mono text-ink-muted truncate">
+                {activeProject.title}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
     </section>
   )
 }

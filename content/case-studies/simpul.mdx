@@ -7,7 +7,16 @@ projectType: "Platform Engineering"
 year: "2025"
 role: "Backend & System Architect"
 stack: ["Express.js", "Flutter", "Supabase PostgreSQL", "Prisma ORM", "Midtrans"]
+heroMedia:
+  type: "diagram"
+  src: "/images/simpul-architecture.svg"
+  alt: "Simpul platform architecture diagram showing client layers, API gateway, Supabase database and external services"
 repoUrl: "https://github.com/Simpul-Platform-Wedding-UMKM"
+repoLabel: "Simpul-Platform-Wedding-UMKM"
+organization:
+  name: "[Simpul] Platform Wedding UMKM"
+  handle: "Simpul-Platform-Wedding-UMKM"
+  url: "https://github.com/Simpul-Platform-Wedding-UMKM"
 nextSlug: "runa"
 ---
 
@@ -16,6 +25,12 @@ nextSlug: "runa"
 Wedding and event procurement in Indonesia suffers from extreme vendor fragmentation, lack of standardized verification, and opaque payment scheduling. Clients risk losing large upfront deposits to unverified vendors, while small vendors struggle with late invoices and complex booking administration.
 
 I designed the backend architecture and data workflows for Simpul to provide structured booking milestones, verified vendor onboarding (KYB), and an intelligent consultation assistant that helps clients find suitable vendors within budget.
+
+<Figure
+  diagramId="simpul-escrow-rag"
+  alt="Midtrans SHA-512 idempotent escrow state machine and SQL plus pgvector RAG token compression funnel"
+  caption="Redis-locked SHA-512 Midtrans webhook verification and SQL + pgvector pre-filtering achieving over 60% prompt token savings"
+/>
 
 ## How It Works
 
@@ -56,9 +71,9 @@ Platform performance was evaluated under simulated multi-tenant loads and stagin
     condition="Zero duplicate orders during concurrent payment callbacks"
   />
   <Stat
-    value="TODO: add vendor count"
-    label="Active Vendor Profiles"
-    condition="Staging pilot verification directory"
+    value="> 60%"
+    label="Prompt Token Reduction"
+    condition="SQL and pgvector pre-filtering before LLM recommendation"
   />
   <Stat
     value="< 180ms"
@@ -69,5 +84,9 @@ Platform performance was evaluated under simulated multi-tenant loads and stagin
 
 ## Links and Code
 
-The platform code repositories are maintained on GitHub:
-- Organization: [Simpul-Platform-Wedding-UMKM on GitHub](https://github.com/Simpul-Platform-Wedding-UMKM)
+All platform services and repositories are maintained under the Simpul GitHub organization:
+
+- GitHub Organization: [Simpul-Platform-Wedding-UMKM](https://github.com/Simpul-Platform-Wedding-UMKM) (`[Simpul] Platform Wedding UMKM`)
+- Backend API (`Express.js` / JavaScript): [Simpul-Platform-Wedding-UMKM/backend](https://github.com/Simpul-Platform-Wedding-UMKM/backend)
+- Admin Dashboard (`TypeScript`): [Simpul-Platform-Wedding-UMKM/admin-dashboard](https://github.com/Simpul-Platform-Wedding-UMKM/admin-dashboard)
+- AI Recommendation Service (`Python`): [Simpul-Platform-Wedding-UMKM/ai-service](https://github.com/Simpul-Platform-Wedding-UMKM/ai-service)
