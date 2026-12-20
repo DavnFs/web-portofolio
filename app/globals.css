@@ -4,10 +4,10 @@
 
 :root {
   --bg: #FFFFFF;
-  --surface: #F8FAFC;
-  --ink: #021024;
+  --surface: #FAFAFA;
+  --ink: #0F172A;
   --ink-muted: #475569;
-  --line: #E2E8F0;
+  --line: #E5E5E5;
   --accent: #2563EB;
 }
 
@@ -19,34 +19,19 @@
   html {
     background-color: var(--bg);
     color: var(--ink);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-  }
-
-  /* Lenis smooth scrolling rules */
-  html.lenis,
-  html.lenis body {
-    height: auto;
-  }
-
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-  }
-
-  .lenis.lenis-smooth [data-lenis-prevent] {
-    overscroll-behavior: contain;
-  }
-
-  .lenis.lenis-stopped {
-    overflow: hidden;
   }
 
   body {
     background-color: var(--bg);
     color: var(--ink);
-    font-family: var(--font-sans), system-ui, sans-serif;
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   ::selection {
@@ -56,12 +41,16 @@
 
   :focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 3px;
+    outline-offset: 2px;
   }
 }
 
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
@@ -79,15 +68,6 @@
   font-weight: 400;
 }
 
-@keyframes marquee {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-100%);
-  }
-}
-
 /* Crisp editorial styling for Mermaid SVG charts */
 .mermaid-diagram-surface svg .node rect,
 .mermaid-diagram-surface svg .node polygon,
@@ -100,7 +80,7 @@
 }
 
 .mermaid-diagram-surface svg .cluster rect {
-  fill: #f8fafc;
+  fill: #fafafa;
   stroke: #cbd5e1;
   stroke-width: 1px;
 }
@@ -146,4 +126,3 @@
   stroke: #475569;
   stroke-width: 1.4px;
 }
-

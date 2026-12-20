@@ -186,7 +186,7 @@ export default function ShaderBackground({ children }: ShaderBackgroundProps) {
       ref={containerRef}
       data-testid="hero-shader-stage"
       data-cursor-active="false"
-      className="min-h-dvh relative overflow-hidden bg-white"
+      className="min-h-[calc(100dvh-4rem)] relative overflow-hidden bg-white"
     >
       {/* Primary flowing WebGL MeshGradient */}
       <MeshGradient

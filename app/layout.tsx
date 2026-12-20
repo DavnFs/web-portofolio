@@ -1,12 +1,11 @@
 import type React from "react"
 import "./globals.css"
 import type { Metadata, Viewport } from "next"
-import { Instrument_Sans } from "next/font/google"
+import { Instrument_Sans, JetBrains_Mono } from "next/font/google"
 import { Navigation } from "@/components/navigation"
 import { SiteFooter } from "@/components/site-footer"
 import { AnalyticsScript } from "@/components/analytics-script"
-import { SmoothScroll } from "@/components/smooth-scroll"
-import { profile, LEAD_IDENTITY } from "@/content/profile"
+import { profile } from "@/content/profile"
 
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
@@ -14,37 +13,37 @@ const instrumentSans = Instrument_Sans({
   variable: "--font-sans",
 })
 
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-mono",
+})
+
 export const metadata: Metadata = {
   title: {
-    default: "Davin Fausta Supriyadi (Davin Supriyadi) — Mobile Developer & Applied AI Engineer",
+    default: "Davin Fausta Supriyadi — Mobile Developer & Applied AI Engineer",
     template: `%s — ${profile.name}`,
   },
   description:
-    "Official portfolio and engineering website of Davin Fausta Supriyadi (Davin Supriyadi). Mobile Developer Intern at PT. BPR Arto Moro and Computer Engineering graduate from Politeknik Negeri Semarang specializing in Flutter, FastAPI, and Applied Computer Vision.",
+    "Personal engineering portfolio of Davin Fausta Supriyadi (dsupriyadi.my.id). Software Engineer Intern at PT. BPR Arto Moro and Computer Engineering graduate from Politeknik Negeri Semarang building Flutter apps, backend services, ROS1 telemetry, and Edge AI.",
   authors: [{ name: profile.name, url: profile.github }],
   creator: profile.name,
   keywords: [
     "Davin Fausta Supriyadi",
     "Davin Supriyadi",
-    "Davin Fausta",
-    "Davin",
     "DavnFs",
-    "dsupriyadi",
     "dsupriyadi.my.id",
-    "Davin Supriyadi Portfolio",
-    "Davin Fausta Supriyadi CV",
-    "Davin Supriyadi Semarang",
-    "Davin Supriyadi Politeknik Negeri Semarang",
-    "Mobile Developer Intern",
-    "PT. BPR Arto Moro",
-    "Backend Engineer",
-    "Python Developer",
-    "FastAPI",
+    "Software Engineer Semarang",
+    "Politeknik Negeri Semarang",
+    "Laravel",
+    "React",
+    "TypeScript",
+    "Go",
+    "Flutter",
     "Applied Computer Vision",
     "YOLOv11",
-    "Flutter",
     "Jetson Orin NX",
-    "ROS1",
+    "ROS1 Noetic",
   ],
   metadataBase: new URL("https://dsupriyadi.my.id"),
   alternates: {
@@ -56,14 +55,12 @@ export const metadata: Metadata = {
       { url: "/favicon.ico", sizes: "32x32" },
       { url: "/icon.png", sizes: "32x32", type: "image/png" },
     ],
-    apple: [
-      { url: "/apple-icon.svg", type: "image/svg+xml" },
-    ],
+    apple: [{ url: "/apple-icon.svg", type: "image/svg+xml" }],
   },
   openGraph: {
-    title: "Davin Fausta Supriyadi (Davin Supriyadi) — Portfolio & Engineering",
+    title: "Davin Fausta Supriyadi — Full-Stack, Mobile & Edge AI Engineer",
     description:
-      "Official portfolio of Davin Fausta Supriyadi. Mobile Developer Intern at PT. BPR Arto Moro, building mobile apps, backend services, and edge AI systems.",
+      "Building deterministic software from edge sensors to enterprise systems. Full-Stack Web, Flutter Mobile, Go services, and Edge AI.",
     url: "https://dsupriyadi.my.id",
     siteName: "Davin Fausta Supriyadi Portfolio",
     locale: "en_US",
@@ -79,9 +76,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Davin Fausta Supriyadi (Davin Supriyadi) — Portfolio",
+    title: "Davin Fausta Supriyadi — Software Engineer",
     description:
-      "Official portfolio of Davin Fausta Supriyadi (Davin Supriyadi). Mobile Developer Intern at PT. BPR Arto Moro.",
+      "Building deterministic software from edge sensors to enterprise systems.",
     images: ["https://dsupriyadi.my.id/images/work/perception-hero.png"],
   },
   robots: {
@@ -105,22 +102,20 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={instrumentSans.variable}>
-      <body className="min-h-screen bg-bg text-ink font-sans selection:bg-accent selection:text-white">
-        <SmoothScroll>
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-ink focus:text-bg focus:border focus:border-line focus:shadow-md focus:font-mono focus:text-xs uppercase tracking-wider"
-          >
-            Skip to main content
-          </a>
-          <Navigation />
-          <main id="main-content" tabIndex={-1} className="outline-none">
-            {children}
-          </main>
-          <SiteFooter />
-          <AnalyticsScript />
-        </SmoothScroll>
+    <html lang="en" className={`${instrumentSans.variable} ${jetbrainsMono.variable}`}>
+      <body className="min-h-screen bg-bg text-ink font-sans antialiased overflow-x-clip selection:bg-accent selection:text-white flex flex-col">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-ink focus:text-white focus:rounded-md focus:shadow-md focus:font-mono focus:text-xs uppercase tracking-wider"
+        >
+          Skip to main content
+        </a>
+        <Navigation />
+        <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+          {children}
+        </main>
+        <SiteFooter />
+        <AnalyticsScript />
       </body>
     </html>
   )

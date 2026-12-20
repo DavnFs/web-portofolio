@@ -1,15 +1,18 @@
 import type { DiagramId } from "@/lib/diagrams/mermaid-registry"
 
 export interface CaseStudyMeta {
-  index: string // e.g. "01"
+  index: string
   slug: string
   title: string
+  subtitle?: string
   tagline: string
   summary: string
   projectType: string
   year: string
   role: string
+  organisation?: string
   stack: string[]
+  highlights: string[]
   diagramId: DiagramId
   heroMedia: {
     type: "image" | "video" | "diagram"
@@ -33,14 +36,22 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
   {
     index: "01",
     slug: "autonomous-perception",
-    title: "Autonomous Perception System",
-    tagline: "YOLOv11 perception with uncertainty estimation on Jetson Orin NX",
+    title: "YOLOv11n Edge Perception on Jetson Orin NX",
+    subtitle: "Undergraduate Thesis & Applied Research",
+    tagline: "YOLOv11 perception with calibrated uncertainty estimation on edge hardware",
     summary:
-      "Perception architecture for road-safety scenarios pairing an ASPP triple detection head with Monte Carlo Dropout uncertainty on edge hardware.",
-    projectType: "Undergraduate Thesis & Applied Research",
+      "Perception architecture for road-safety scenarios pairing an ASPP-based triple detection head and FPN/PANet neck with Monte Carlo Dropout epistemic uncertainty on an NVIDIA Jetson Orin NX.",
+    projectType: "Edge AI & Computer Vision",
     year: "2026",
     role: "Lead Researcher",
+    organisation: "Politeknik Negeri Semarang",
     stack: ["PyTorch", "YOLOv11", "ASPP", "Monte Carlo Dropout", "NVIDIA Jetson Orin NX"],
+    highlights: [
+      "Trained and evaluated modified YOLOv11n architectures across a custom 28-class road-safety dataset.",
+      "Combined Atrous Spatial Pyramid Pooling (ASPP) with FPN/PANet feature fusion to preserve multi-scale small-object context.",
+      "Integrated Monte Carlo Dropout stochastic forward passes to quantify epistemic uncertainty on ambiguous or occluded scenes.",
+      "Benchmarked mAP, model footprint, and end-to-end inference latency directly on a power-constrained NVIDIA Jetson Orin NX.",
+    ],
     diagramId: "autonomous-perception",
     heroMedia: {
       type: "diagram",
@@ -55,14 +66,22 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
   {
     index: "02",
     slug: "brin-vehicle-dashboard",
-    title: "BRIN Vehicle Dashboard",
+    title: "Autonomous Vehicle Telemetry Dashboard",
+    subtitle: "ROS1 Noetic & Flutter Cockpit",
     tagline: "Real-time ROS1 sensor telemetry into a Flutter operator cockpit",
     summary:
-      "Operator-facing control dashboard dispatching real-time navigation goals and visualising fused LiDAR, GPS, and IMU telemetry.",
+      "Operator-facing control cockpit built at BRIN for an autonomous electric vehicle research platform, fusing live LiDAR, GPS, and IMU streams over ROS1 Noetic with interactive navigation goal-pose dispatch.",
     projectType: "Research Platform Engineering",
     year: "2025",
-    role: "Engineering Intern",
+    role: "Engineering Intern — Smart Mechatronics",
+    organisation: "BRIN",
     stack: ["ROS1 Noetic", "Flutter", "LiDAR", "GPS", "IMU", "WebSockets"],
+    highlights: [
+      "Integrated live ROS1 Noetic LiDAR, RTK-GPS, and IMU topics into a cross-platform Flutter operator dashboard over rosbridge WebSockets.",
+      "Throttled high-frequency telemetry frames for UI stability without disturbing full-rate onboard autonomy loops.",
+      "Enabled interactive map tap-to-dispatch waypoint commands directly into the vehicle's move_base navigation stack.",
+      "Supported multimodal camera-LiDAR Bird's Eye View (BEV) research experiments on the nuScenes dataset.",
+    ],
     diagramId: "brin-vehicle-dashboard",
     heroMedia: {
       type: "diagram",
@@ -79,11 +98,16 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     title: "Simpul Marketplace",
     tagline: "Vendor KYB, booking workflows, and contextual LLM assistance",
     summary:
-      "Multi-sided marketplace connecting wedding vendors and customers with Smart QRIS split payments, vendor KYB, and optimized token-usage AI assistance.",
+      "Multi-sided marketplace connecting wedding vendors and customers with escrow payment milestones, vendor KYB verification, and pre-filtered contextual AI vendor recommendations.",
     projectType: "Platform Engineering",
     year: "2025",
     role: "Backend & System Architect",
     stack: ["Express.js", "Flutter", "Supabase PostgreSQL", "Prisma ORM", "Midtrans"],
+    highlights: [
+      "Designed multi-sided booking state machines with Midtrans webhook verification and idempotent ledger updates.",
+      "Built vendor KYB onboarding workflows and administrative review queues.",
+      "Applied SQL + pgvector pre-filtering ahead of LLM inference to keep vendor recommendation prompts concise and grounded.",
+    ],
     diagramId: "simpul",
     heroMedia: {
       type: "diagram",
@@ -107,11 +131,16 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     title: "Runa Cycle Tracker",
     tagline: "Private-first Android cycle tracking with zero network permissions",
     summary:
-      "Offline Android application enforcing absolute zero cloud dependency: encrypted SQLCipher store, biometrics, and explainable median/MAD cycle predictions.",
+      "Offline Android application enforcing zero cloud dependency through encrypted SQLCipher storage, Android Keystore biometrics, and explainable median/MAD cycle predictions.",
     projectType: "Native Mobile & Privacy Architecture",
     year: "2024",
     role: "Lead Mobile Engineer",
     stack: ["Kotlin", "SQLCipher", "Android Keystore", "AES-256-GCM", "Jetpack Compose"],
+    highlights: [
+      "Enforced zero INTERNET permission at the Android manifest layer so personal logs remain strictly on-device.",
+      "Wrapped SQLCipher encryption keys inside Android Keystore hardware-backed biometric CryptoObjects with pause zeroization.",
+      "Implemented transparent median and Median Absolute Deviation (MAD) interval modeling instead of opaque cloud analytics.",
+    ],
     diagramId: "runa",
     heroMedia: {
       type: "diagram",

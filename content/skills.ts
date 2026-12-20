@@ -1,23 +1,33 @@
 export interface SkillCluster {
+  id: string
   name: string
+  description: string
   skills: string[]
 }
 
 export const skillClusters: SkillCluster[] = [
   {
-    name: "Backend and APIs",
-    skills: ["FastAPI", "Express.js", "Golang", "Laravel", "PostgreSQL", "Supabase", "Prisma ORM", "REST API", "JWT"],
+    id: "backend-cloud",
+    name: "Backend & APIs",
+    description: "Service architecture, database modeling, and containerized deployment.",
+    skills: ["Go", "FastAPI", "Laravel (PHP)", "Express.js", "PostgreSQL / SQL", "Docker"],
   },
   {
-    name: "AI/ML and Computer Vision",
-    skills: ["PyTorch", "YOLOv11", "ASPP / FPN / PANet", "Monte Carlo Dropout", "OpenCV", "scikit-learn", "XGBoost"],
+    id: "frontend-mobile",
+    name: "Frontend & Mobile",
+    description: "Cross-platform mobile apps and typed web interfaces.",
+    skills: ["Flutter", "Dart", "Kotlin", "React", "TypeScript", "Tailwind CSS"],
   },
   {
-    name: "Mobile and Frontend",
-    skills: ["Flutter", "Dart", "React", "Next.js", "TypeScript", "Tailwind CSS"],
+    id: "edge-ai-robotics",
+    name: "Edge AI & Robotics",
+    description: "Real-time perception, uncertainty estimation, and sensor telemetry.",
+    skills: ["PyTorch", "YOLOv11", "ROS1 Noetic", "NVIDIA Jetson", "OpenCV"],
   },
   {
-    name: "Embedded and Infrastructure",
-    skills: ["NVIDIA Jetson Orin NX", "ROS1 Noetic", "ESP32", "MQTT", "Docker", "Linux / WSL2", "Git"],
+    id: "engineering-qa",
+    name: "Engineering & Tooling",
+    description: "Version control, testing, embedded protocols, and Linux environments.",
+    skills: ["Git", "Linux", "MQTT", "REST APIs", "WebSockets"],
   },
 ]

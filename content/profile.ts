@@ -4,19 +4,22 @@ export const LEAD_IDENTITY = "Mobile Development, Backend & Applied AI/ML"
 
 export const profile = {
   name: "Davin Fausta Supriyadi",
+  shortName: "Davin Supriyadi",
   roleLead: LEAD_IDENTITY,
-  headline: "Mobile Development Intern at PT. BPR Arto Moro · Computer Engineering Technology graduate",
-  location: "Semarang, Indonesia",
-  status: "Mobile Developer Intern at PT. BPR Arto Moro. Semarang, Indonesia.",
+  headline:
+    "Software Engineer Intern at PT. BPR Arto Moro · Computer Engineering, Politeknik Negeri Semarang",
+  location: "Semarang, ID",
+  timezone: "UTC+7",
+  availability: "Open to Software Engineering roles",
   email: "davin123fs@gmail.com",
   github: "https://github.com/DavnFs",
   linkedin: "https://www.linkedin.com/in/davinfausta",
-  cvPath: "/Davin-Supriyadi-CV.docx", // public CV asset
+  cvPath: "/Davin-Supriyadi-CV.docx",
   bio: {
-    lead: "Davin Fausta Supriyadi is a *mobile*, *backend*, and *AI/ML* engineer from Semarang, currently interning as a Mobile Developer at PT. BPR Arto Moro.",
+    lead: "I build Flutter mobile applications, backend services, and applied AI/ML systems on edge hardware, backed by robotics and computer vision research.",
     extended:
-      "Currently interning as a Mobile Developer at PT. BPR Arto Moro in Semarang, building internal applications with Flutter and Golang. Computer Engineering Technology graduate from Politeknik Negeri Semarang with research spanning edge YOLOv11 perception to autonomous vehicle telemetry.",
+      "Currently interning as a Software Engineer at PT. BPR Arto Moro in Semarang, working across web, Flutter mobile, and Go backend development. Computer Engineering graduate from Politeknik Negeri Semarang with prior internship and research experience at BRIN building real-time ROS1 autonomous vehicle telemetry and edge YOLOv11n perception pipelines.",
   },
   ethos:
-    "I believe reliable systems are built from the sensor to the screen. Good architecture does not hide behind mockups or buzzwords; it makes edge constraints clear, measures uncertainty honestly, and ships software that works under real-world conditions.",
+    "Reliable software behaves deterministically under real constraints—from power-capped edge inference boards and high-frequency ROS1 sensor streams to offline-first mobile applications.",
 }

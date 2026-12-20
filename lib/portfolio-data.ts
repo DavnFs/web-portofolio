@@ -27,17 +27,6 @@ export const about = {
 
 export const experience = [
   {
-    role: "Mobile Developer Intern (Maganghub)",
-    organisation: "PT. BPR Arto Moro",
-    location: "Semarang, Indonesia",
-    period: "Sep 2026 – Present",
-    summary: "Building new feature in internal apps for PT. BPR Arto Moro",
-    points: [
-      "Developed and implemented new features for internal apps using Flutter and Dart.",
-    ],
-    stack: ["Flutter", "Dart", "Golang"],
-  },
-  {
     role: "Research Assistant — Autonomous Vehicle Perception System",
     organisation: "Politeknik Negeri Semarang",
     location: "Semarang, Indonesia",
@@ -234,11 +223,10 @@ export const languages = [
 
 export const education = {
   degree: "D4 — Bachelor of Applied Technology",
-  field: "Computer Engineering Technology",
+  field: "Computer Engineering",
   school: "Politeknik Negeri Semarang",
   location: "Semarang, Indonesia",
   period: "2022 – 2026",
-  gpa: "3.84 / 4.00",
   thesis:
     "Thesis: YOLOv11-based autonomous vehicle perception system on a custom 28-class dataset, with a triple-head detection architecture using ASPP, FPN, and PANet for real-time object detection.",
   coursework: [

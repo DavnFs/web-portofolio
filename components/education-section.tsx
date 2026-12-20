@@ -38,10 +38,6 @@ export default function EducationSection() {
                     <Calendar className="h-4 w-4" aria-hidden="true" />
                     {education.period}
                   </span>
-                  <span className="inline-flex items-center gap-2">
-                    <Award className="h-4 w-4" aria-hidden="true" />
-                    GPA {education.gpa}
-                  </span>
                 </div>
 
                 <p className="mt-5 text-sm text-muted-foreground leading-relaxed">{education.thesis}</p>

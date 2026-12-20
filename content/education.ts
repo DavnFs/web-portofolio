@@ -4,33 +4,30 @@ export interface Education {
   school: string
   location: string
   period: string
-  gpa: string
   thesis: string
   coursework: string[]
   courses: string[]
 }
 
 export const education: Education = {
-  degree: "D4 - Bachelor of Applied Technology",
-  field: "Computer Engineering Technology",
+  degree: "D4 — Bachelor of Applied Technology",
+  field: "Computer Engineering",
   school: "Politeknik Negeri Semarang",
-  location: "Semarang, Indonesia",
-  period: "2022 - 2026",
-  gpa: "3.84 / 4.00",
+  location: "Semarang, ID",
+  period: "2022 – 2026",
   thesis:
-    "YOLOv11-based autonomous vehicle perception system on a custom 28-class dataset, with a triple-head detection architecture using ASPP, FPN, and PANet for real-time object detection.",
+    "YOLOv11n-based autonomous vehicle perception system on a custom 28-class dataset, pairing an ASPP triple detection head, FPN/PANet neck, and Monte Carlo Dropout uncertainty estimation on NVIDIA Jetson Orin NX.",
   coursework: [
-    "Cloud Computing: deployed a Linux VPS on AWS EC2, including WordPress hosting and configuration of three domains",
-    "Techcompfest 2025 Committee: Planning, Design & Documentation Division",
+    "Cloud Computing: deployed a Linux VPS on AWS EC2 with multi-domain hosting and reverse proxy configuration.",
+    "Techcompfest 2025 Committee: Planning, Design & Documentation Division.",
   ],
   courses: [
-    "Data Analytics",
-    "Machine Learning",
-    "Big Data Processing",
-    "Database Management",
     "Software Engineering",
     "Web Development",
     "Mobile App Development",
+    "Database Management",
+    "Machine Learning",
+    "Big Data Processing",
     "IoT Systems",
     "UI/UX Design",
   ],
@@ -38,5 +35,5 @@ export const education: Education = {
 
 export const languages = [
   { name: "Indonesian", level: "Native" },
-  { name: "English", level: "Professional working proficiency (TOEIC 915, Nov 2025)" },
+  { name: "English", level: "Professional working proficiency (TOEIC 915)" },
 ]

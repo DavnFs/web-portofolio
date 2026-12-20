@@ -127,7 +127,7 @@ export default function HeroContent() {
   return (
     <section
       aria-label="Introduction"
-      className="relative z-20 flex min-h-dvh items-center justify-center px-6 pb-16 pt-28"
+      className="relative z-20 flex min-h-[calc(100dvh-4rem)] items-center justify-center px-6 py-16"
     >
       <div ref={containerRef} className="w-full max-w-3xl text-center">
         <h1
@@ -156,9 +156,9 @@ export default function HeroContent() {
         </ul>
 
         <p className="hero-bio mx-auto mt-6 max-w-2xl text-sm md:text-base leading-relaxed text-ink-muted">
-          Mobile Development Intern at PT. BPR Arto Moro Semarang. I build Flutter
-          applications, Python backend services, and applied AI/ML systems on edge
-          hardware.
+          Software Engineer Intern at PT. BPR Arto Moro Semarang. I build Flutter
+          applications, full-stack web &amp; Go backend services, and applied AI/ML
+          systems on edge hardware.
         </p>
       </div>
     </section>
