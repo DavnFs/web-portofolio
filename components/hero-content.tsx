@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowDown, ArrowRight, ArrowUpRight, MapPin } from "lucide-react"
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react"
 import { profile } from "@/content/profile"
 import { trackEvent } from "@/lib/analytics"
 
@@ -11,26 +11,6 @@ export default function HeroContent() {
       className="relative z-20 flex min-h-[calc(100dvh-4rem)] flex-col items-center justify-center px-6 py-14 sm:py-16"
     >
       <div className="w-full max-w-3xl text-center">
-        {/* Location & Availability Pill */}
-        <div className="mb-6 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-neutral-200/90 bg-white/80 px-3.5 py-1.5 backdrop-blur-sm font-mono text-[11px] text-slate-700">
-          <span className="inline-flex items-center gap-1.5 text-ink-muted">
-            <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
-            <span>
-              {profile.location} · {profile.timezone}
-            </span>
-          </span>
-          <span aria-hidden="true" className="text-neutral-300">
-            |
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span
-              className="h-1.5 w-1.5 rounded-full bg-emerald-600 shrink-0"
-              aria-hidden="true"
-            />
-            <span>{profile.availability}</span>
-          </span>
-        </div>
-
         <h1 className="hero-title text-4xl sm:text-5xl md:text-6xl leading-tight tracking-tight font-light text-ink">
           <span className="font-editorial-italic font-normal">Hi, I&apos;m</span>{" "}
           <span className="block font-editorial-italic font-normal tracking-tight">
