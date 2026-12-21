@@ -1,139 +1,37 @@
 "use client"
 
-import { useRef } from "react"
-import { gsap, useGSAP } from "@/lib/motion/register"
-import { MOTION } from "@/lib/motion/tokens"
-import { MOTION_QUERIES } from "@/lib/motion/reduced-motion"
-import { splitWords } from "@/lib/motion/split-words"
+import { ArrowDown, ArrowRight, ArrowUpRight, MapPin } from "lucide-react"
+import { profile } from "@/content/profile"
+import { trackEvent } from "@/lib/analytics"
 
 export default function HeroContent() {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const titleRef = useRef<HTMLHeadingElement>(null)
-
-  useGSAP(
-    () => {
-      if (!containerRef.current || !titleRef.current) return
-
-      const mm = gsap.matchMedia()
-
-      // Desktop entrance
-      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
-        const split = splitWords(titleRef.current!)
-
-        const tl = gsap.timeline({
-          defaults: {
-            ease: MOTION.ease.editorial,
-            duration: MOTION.duration.editorial,
-          },
-        })
-
-        tl.fromTo(
-          split.words,
-          { yPercent: 115, opacity: 0 },
-          {
-            yPercent: 0,
-            opacity: 1,
-            stagger: MOTION.stagger.words,
-            duration: MOTION.duration.editorial,
-            delay: 0.1,
-          }
-        )
-          .fromTo(
-            ".hero-pills li",
-            { opacity: 0, y: MOTION.distance.sm },
-            {
-              opacity: 1,
-              y: 0,
-              duration: MOTION.duration.normal,
-              stagger: MOTION.stagger.pills,
-            },
-            "-=0.5"
-          )
-          .fromTo(
-            ".hero-bio",
-            { opacity: 0, y: MOTION.distance.sm },
-            {
-              opacity: 1,
-              y: 0,
-              duration: MOTION.duration.editorial,
-            },
-            "-=0.4"
-          )
-
-        return () => {
-          split.revert()
-        }
-      })
-
-      // Mobile entrance
-      mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
-        const split = splitWords(titleRef.current!)
-
-        const tl = gsap.timeline({
-          defaults: {
-            ease: MOTION.ease.editorial,
-            duration: MOTION.mobile.duration,
-          },
-        })
-
-        tl.fromTo(
-          split.words,
-          { yPercent: 110, opacity: 0 },
-          {
-            yPercent: 0,
-            opacity: 1,
-            stagger: 0.035,
-            duration: MOTION.mobile.duration,
-            delay: 0.05,
-          }
-        )
-          .fromTo(
-            ".hero-pills li",
-            { opacity: 0, y: MOTION.distance.sm },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.45,
-              stagger: 0.04,
-            },
-            "-=0.35"
-          )
-          .fromTo(
-            ".hero-bio",
-            { opacity: 0, y: MOTION.distance.sm },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.55,
-            },
-            "-=0.3"
-          )
-
-        return () => {
-          split.revert()
-        }
-      })
-
-      mm.add(MOTION_QUERIES.reducedMotion, () => {
-        gsap.set([".hero-pills li", ".hero-bio"], {
-          opacity: 1,
-          y: 0,
-        })
-      })
-    },
-    { scope: containerRef }
-  )
-
   return (
     <section
       aria-label="Introduction"
-      className="relative z-20 flex min-h-[calc(100dvh-4rem)] items-center justify-center px-6 py-16"
+      className="relative z-20 flex min-h-[calc(100dvh-4rem)] flex-col items-center justify-center px-6 py-14 sm:py-16"
     >
-      <div ref={containerRef} className="w-full max-w-3xl text-center">
-        <h1
-          ref={titleRef}
-          className="hero-title mt-6 text-4xl sm:text-5xl md:text-6xl leading-tight tracking-tight font-light text-ink"
-        >
+      <div className="w-full max-w-3xl text-center">
+        {/* Location & Availability Pill */}
+        <div className="mb-6 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-neutral-200/90 bg-white/80 px-3.5 py-1.5 backdrop-blur-sm font-mono text-[11px] text-slate-700">
+          <span className="inline-flex items-center gap-1.5 text-ink-muted">
+            <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
+            <span>
+              {profile.location} · {profile.timezone}
+            </span>
+          </span>
+          <span aria-hidden="true" className="text-neutral-300">
+            |
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span
+              className="h-1.5 w-1.5 rounded-full bg-emerald-600 shrink-0"
+              aria-hidden="true"
+            />
+            <span>{profile.availability}</span>
+          </span>
+        </div>
+
+        <h1 className="hero-title text-4xl sm:text-5xl md:text-6xl leading-tight tracking-tight font-light text-ink">
           <span className="font-editorial-italic font-normal">Hi, I&apos;m</span>{" "}
           <span className="block font-editorial-italic font-normal tracking-tight">
             Davin Supriyadi
@@ -160,7 +58,72 @@ export default function HeroContent() {
           applications, full-stack web &amp; Go backend services, and applied AI/ML
           systems on edge hardware.
         </p>
+
+        {/* Primary & Secondary CTAs */}
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="#work"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-ink text-white text-sm font-medium hover:bg-slate-800 transition-colors"
+          >
+            <span>View Selected Work</span>
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
+
+          <a
+            href="#contact"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg border border-neutral-200/90 bg-white/85 backdrop-blur-sm text-ink text-sm font-medium hover:border-neutral-300 hover:bg-white transition-colors"
+          >
+            <span>Get in Touch</span>
+          </a>
+        </div>
+
+        {/* Social Links */}
+        <div className="mt-4 flex items-center justify-center gap-4 font-mono text-xs text-ink-muted">
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() =>
+              trackEvent("outbound_click", {
+                destination: profile.github,
+                type: "github_hero",
+              })
+            }
+            className="inline-flex items-center gap-1 min-h-[36px] px-2 hover:text-accent transition-colors"
+          >
+            <span>GitHub</span>
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          </a>
+          <span aria-hidden="true" className="text-neutral-300">
+            ·
+          </span>
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() =>
+              trackEvent("outbound_click", {
+                destination: profile.linkedin,
+                type: "linkedin_hero",
+              })
+            }
+            className="inline-flex items-center gap-1 min-h-[36px] px-2 hover:text-accent transition-colors"
+          >
+            <span>LinkedIn</span>
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          </a>
+        </div>
       </div>
+
+      {/* Subtle Scroll Cue */}
+      <a
+        href="#experience"
+        aria-label="Scroll to experience section"
+        className="mt-10 sm:mt-14 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-ink-muted hover:text-accent transition-colors py-1"
+      >
+        <span>Scroll</span>
+        <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+      </a>
     </section>
   )
 }

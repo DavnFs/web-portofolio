@@ -12,6 +12,7 @@ export interface CaseStudyMeta {
   role: string
   organisation?: string
   stack: string[]
+  outcomes: string[]
   highlights: string[]
   diagramId: DiagramId
   heroMedia: {
@@ -46,6 +47,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     role: "Lead Researcher",
     organisation: "Politeknik Negeri Semarang",
     stack: ["PyTorch", "YOLOv11", "ASPP", "Monte Carlo Dropout", "NVIDIA Jetson Orin NX"],
+    outcomes: ["28-Class Dataset", "Jetson Orin NX", "MC Dropout Uncertainty"],
     highlights: [
       "Trained and evaluated modified YOLOv11n architectures across a custom 28-class road-safety dataset.",
       "Combined Atrous Spatial Pyramid Pooling (ASPP) with FPN/PANet feature fusion to preserve multi-scale small-object context.",
@@ -76,6 +78,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     role: "Engineering Intern — Smart Mechatronics",
     organisation: "BRIN",
     stack: ["ROS1 Noetic", "Flutter", "LiDAR", "GPS", "IMU", "WebSockets"],
+    outcomes: ["10Hz ROS1 Stream", "LiDAR + GPS + IMU", "Closed-Loop Waypoints"],
     highlights: [
       "Integrated live ROS1 Noetic LiDAR, RTK-GPS, and IMU topics into a cross-platform Flutter operator dashboard over rosbridge WebSockets.",
       "Throttled high-frequency telemetry frames for UI stability without disturbing full-rate onboard autonomy loops.",
@@ -103,6 +106,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     year: "2025",
     role: "Backend & System Architect",
     stack: ["Express.js", "Flutter", "Supabase PostgreSQL", "Prisma ORM", "Midtrans"],
+    outcomes: ["Midtrans Escrow", "SQL + pgvector RAG", "Vendor KYB"],
     highlights: [
       "Designed multi-sided booking state machines with Midtrans webhook verification and idempotent ledger updates.",
       "Built vendor KYB onboarding workflows and administrative review queues.",
@@ -136,6 +140,7 @@ export const CASE_STUDIES: CaseStudyMeta[] = [
     year: "2024",
     role: "Lead Mobile Engineer",
     stack: ["Kotlin", "SQLCipher", "Android Keystore", "AES-256-GCM", "Jetpack Compose"],
+    outcomes: ["Zero INTERNET Permission", "SQLCipher AES-256", "Median / MAD Model"],
     highlights: [
       "Enforced zero INTERNET permission at the Android manifest layer so personal logs remain strictly on-device.",
       "Wrapped SQLCipher encryption keys inside Android Keystore hardware-backed biometric CryptoObjects with pause zeroization.",

@@ -137,6 +137,16 @@ export function Navigation() {
                 </Link>
               )
             })}
+            <Link
+              href="/about"
+              className={`relative py-2 text-sm transition-colors whitespace-nowrap ${
+                pathname === "/about"
+                  ? "text-accent font-medium"
+                  : "text-ink-muted hover:text-ink"
+              }`}
+            >
+              About
+            </Link>
           </nav>
 
           {/* Mobile Drawer Trigger */}

@@ -1,7 +1,9 @@
 "use client"
 
 import { motion, useReducedMotion } from "framer-motion"
+import { GraduationCap } from "lucide-react"
 import { experience } from "@/content/experience"
+import { education } from "@/content/education"
 
 export function ExperienceTimeline() {
   const prefersReduced = Boolean(useReducedMotion())
@@ -114,6 +116,26 @@ export function ExperienceTimeline() {
               </motion.article>
             )
           })}
+        </div>
+
+        {/* Education Credential Strip */}
+        <div className="mt-10 rounded-xl border border-neutral-200 bg-white px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-start sm:items-center gap-3.5">
+            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-neutral-50 text-accent">
+              <GraduationCap className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <div>
+              <div className="text-sm font-semibold text-ink">
+                {education.school}
+              </div>
+              <div className="text-xs text-ink-muted">
+                {education.degree} · {education.field}
+              </div>
+            </div>
+          </div>
+          <span className="font-mono text-xs text-ink-muted sm:shrink-0">
+            {education.period} · {education.location}
+          </span>
         </div>
       </div>
     </section>

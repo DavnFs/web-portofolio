@@ -130,6 +130,18 @@ export function SelectedWork() {
                   <p className="text-sm text-slate-600 leading-relaxed">
                     {project.summary}
                   </p>
+
+                  {/* Scannable Key Specs / Outcomes */}
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {project.outcomes.map((outcome) => (
+                      <span
+                        key={outcome}
+                        className="font-mono text-[11px] px-2.5 py-0.5 rounded-full border border-blue-200/80 bg-blue-50/70 text-accent"
+                      >
+                        {outcome}
+                      </span>
+                    ))}
+                  </div>
                 </div>
 
                 <div className="space-y-4">
